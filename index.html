@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veterinaria · Sistema de Gestión de Clientes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt-overlay"></div>
+
+  <main class="frame">
+    <header class="titlebar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="titlebar-label">clientes@veterinaria — bash — 100×32</div>
+      <div class="badge" id="dbBadge">BD local · <span id="dbCount">0</span> registros</div>
+    </header>
+
+    <section class="screen" id="screen">
+      <pre id="output" aria-live="polite"></pre>
+      <div class="inputline">
+        <span class="prompt" id="promptLabel">&gt;</span>
+        <input id="cmdInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de comandos">
+        <span class="caret"></span>
+      </div>
+    </section>
+
+    <footer class="hint">
+      Escribe una opción y pulsa <kbd>Enter</kbd> · <button id="resetBtn" class="linklike">reiniciar datos de ejemplo</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

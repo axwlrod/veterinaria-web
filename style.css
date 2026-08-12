@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #0a0d0a;
+  --panel: #0f1410;
+  --phosphor: #ffb454;
+  --phosphor-dim: #9c7433;
+  --phosphor-bright: #ffd28a;
+  --ok: #7ee787;
+  --err: #ff6b6b;
+  --line: #23281f;
+  --mono: 'IBM Plex Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(120% 140% at 50% 0%, #12160f 0%, #050605 70%);
+  color: var(--phosphor);
+  font-family: var(--mono);
+}
+
+body{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.crt-overlay{
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.0) 0px,
+      rgba(0,0,0,0.0) 2px,
+      rgba(0,0,0,0.18) 3px,
+      rgba(0,0,0,0.0) 4px
+    );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+.frame{
+  width: min(920px, 96vw);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 0 0 1px rgba(255,180,84,0.05),
+    0 20px 60px rgba(0,0,0,0.6),
+    0 0 90px rgba(255,150,60,0.06) inset;
+}
+
+.titlebar{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #17190f, #0f110b);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--phosphor-dim);
+}
+
+.dots{ display:flex; gap:6px; }
+.dots span{
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #3a3f31;
+  display:inline-block;
+}
+.dots span:nth-child(1){ background:#5a4034; }
+.dots span:nth-child(2){ background:#5a5234; }
+.dots span:nth-child(3){ background:#3f5a34; }
+
+.titlebar-label{
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.badge{
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--phosphor-dim);
+  white-space: nowrap;
+}
+.badge span{ color: var(--phosphor); }
+
+.screen{
+  padding: 20px 22px 14px;
+  min-height: 60vh;
+  max-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(rgba(255,180,84,0.02), rgba(255,180,84,0.02));
+}
+
+#output{
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-shadow: 0 0 6px rgba(255,180,84,0.25);
+  scrollbar-width: thin;
+  scrollbar-color: var(--phosphor-dim) transparent;
+}
+#output::-webkit-scrollbar{ width: 8px; }
+#output::-webkit-scrollbar-thumb{ background: var(--phosphor-dim); border-radius: 4px; }
+
+.line-ok{ color: var(--ok); }
+.line-err{ color: var(--err); }
+.line-dim{ color: var(--phosphor-dim); }
+.line-bright{ color: var(--phosphor-bright); font-weight: 600; }
+.line-title{ color: var(--phosphor-bright); font-weight: 600; letter-spacing: 0.03em; }
+
+.inputline{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.prompt{
+  color: var(--phosphor-bright);
+  font-weight: 600;
+}
+
+#cmdInput{
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--phosphor);
+  font-family: var(--mono);
+  font-size: 14px;
+  caret-color: var(--phosphor);
+  text-shadow: 0 0 6px rgba(255,180,84,0.25);
+}
+
+#cmdInput::placeholder{ color: var(--phosphor-dim); }
+
+.caret{
+  width: 8px; height: 16px;
+  background: var(--phosphor);
+  opacity: 0.85;
+  animation: blink 1.05s steps(1) infinite;
+  display: none;
+}
+
+@keyframes blink{ 50%{ opacity: 0; } }
+
+.hint{
+  padding: 10px 22px 16px;
+  font-size: 11.5px;
+  color: var(--phosphor-dim);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+kbd{
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--phosphor);
+}
+
+.linklike{
+  background: none;
+  border: none;
+  color: var(--phosphor-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.linklike:hover{ color: var(--phosphor); }
+
+@media (max-width: 560px){
+  .screen{ min-height: 70vh; max-height: 74vh; padding: 14px 14px 10px; }
+  .titlebar-label{ display: none; }
+}
