@@ -1,12 +1,6 @@
 /* =========================================================================
    Sistema de Gestión de Clientes — Veterinaria
    Reimplementación 100% en el navegador del proyecto de consola C#/.NET
-   original (ClientesConsoleApp) + la base de datos SQL Server "Veterinaria".
-
-   No hay backend ni SQL Server real: los datos viven en localStorage,
-   sembrados con las mismas filas que traía wawa.sql. Los 5 flujos del
-   menú (listar / agregar / modificar / eliminar / salir) replican el
-   comportamiento del Program.cs original paso a paso.
    ========================================================================= */
 
 const STORAGE_KEY = "veterinaria_clientes_v1";
@@ -125,18 +119,6 @@ function listarClientes() {
   }
 }
 
-/* --------------------------- máquina de flujos --------------------------- */
-/*
-  Un flujo es una lista de pasos secuenciales, igual que las llamadas a
-  Console.ReadLine() encadenadas del Program.cs original. Cada paso:
-    prompt:  texto fijo o función (data) => texto (para prompts con el
-             valor actual, como en "Modificar cliente")
-    onInput: (valorEscrito, data) => true | false
-             true  -> valor aceptado, avanza al siguiente paso
-             false -> dato inválido, cancela el flujo y vuelve al menú
-             (mismo comportamiento que los "return;" del código original)
-  Al completar todos los pasos se llama onFinish(data).
-*/
 
 let flow = null; // { steps, index, data, onFinish, silent }
 
